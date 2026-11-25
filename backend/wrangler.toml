@@ -1,0 +1,20 @@
+name = "project-mentor-backend"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+account_id = "a614d103e9114f8883a5322cfd98d455"
+
+[vars]
+ENVIRONMENT = "production"
+JWT_SECRET = "project-mentor-jwt-secret-cloudflare-d1-secure-key-production"
+CORS_ORIGIN = "*"
+
+# Free Cloudflare D1 Database binding
+[[d1_databases]]
+binding = "DB"
+database_name = "project_mentor_d1"
+database_id = "55525d52-b30f-4a26-b319-d4ee6e725d31"
+
+# Free Cloudflare Workers AI binding
+[ai]
+binding = "AI"

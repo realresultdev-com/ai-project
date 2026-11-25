@@ -1,0 +1,12 @@
+{
+  "name": "ai-project-mentor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-Powered Final Year Project Mentor Platform",
+  "scripts": {
+    "dev": "npm run --prefix frontend dev",
+    "build": "npm run --prefix frontend build",
+    "backend:dev": "npm run --prefix backend dev",
+    "backend:deploy": "npm run --prefix backend deploy"
+  }
+}
