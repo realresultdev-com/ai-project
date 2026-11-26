@@ -11,7 +11,6 @@ import {
   Send, 
   FileText, 
   Download, 
-  Layers, 
   Calendar, 
   ShieldCheck, 
   Bot, 
@@ -267,15 +266,15 @@ export const ProjectWorkspace: React.FC<ProjectWorkspaceProps> = ({ projectId, o
       
       {/* Faculty Advisor Evaluation Mode Banner */}
       {(user?.role === 'mentor' || user?.role === 'admin') && (
-        <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-[#0071E3]/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="p-4 sm:p-5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-[#0071E3] text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#1D1D1F] text-white flex items-center justify-center font-bold text-sm shrink-0">
               <GraduationCap className="w-5 h-5" />
             </div>
             <div>
               <div className="text-xs font-bold text-[#1D1D1F] flex items-center space-x-2">
                 <span>Faculty Evaluation Mode</span>
-                <span className="text-[10px] bg-[#0071E3] text-white px-2 py-0.5 rounded-full font-semibold">Supervising Guide</span>
+                <span className="text-[10px] bg-white border border-black/[0.08] text-[#1D1D1F] px-2 py-0.5 rounded font-medium">Supervising Guide</span>
               </div>
               <p className="text-[11px] text-[#86868B] mt-0.5">
                 Evaluating candidate deliverable submitted by <strong className="text-[#1D1D1F] font-semibold">{project.owner_name}</strong>. Inspect SRS drafts and record formal milestone decisions.

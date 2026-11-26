@@ -1,17 +1,6 @@
 import React from 'react';
 import { useAuth } from '../context/AuthContext';
-import {
-  ArrowRight,
-  Layers,
-  Compass,
-  FileCheck2,
-  Calendar,
-  Sparkles,
-  ShieldCheck,
-  Cpu,
-  GraduationCap,
-  CheckCircle2
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export const Landing: React.FC<{ onNavigate: (page: string) => void }> = ({ onNavigate }) => {
   const { user } = useAuth();
@@ -24,12 +13,9 @@ export const Landing: React.FC<{ onNavigate: (page: string) => void }> = ({ onNa
 
 
 
-        {/* Apple Keynote Style Headline */}
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold text-[#1D1D1F] tracking-tight leading-[1.08] max-w-4xl mx-auto">
           From First Concept <br />
-          <span className="bg-gradient-to-r from-[#0071E3] via-[#5856D6] to-[#AF52DE] bg-clip-text text-transparent">
-            to Final Defense.
-          </span>
+          <span>to Final Defense.</span>
         </h1>
 
         <p className="mt-6 text-base sm:text-lg text-[#86868B] max-w-2xl mx-auto leading-relaxed font-normal">

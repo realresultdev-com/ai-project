@@ -6,7 +6,7 @@ import {
   Activity, 
   Check, 
   GraduationCap, 
-  Layers, 
+  FileText, 
   Database, 
   Search, 
   Filter, 
@@ -113,11 +113,10 @@ export const AdminConsole: React.FC = () => {
     <div className="p-6 sm:p-8 max-w-7xl mx-auto space-y-6">
       
       {/* Header */}
-      <div className="apple-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5 bg-gradient-to-r from-white via-white to-purple-50/20">
+      <div className="apple-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="space-y-1.5">
-          <div className="flex items-center space-x-2 text-[11px] font-semibold text-[#AF52DE] uppercase tracking-wider">
-            <Shield className="w-4 h-4" />
-            <span>Academic Dean's Office • Institutional Command Center</span>
+          <div className="text-[11px] font-semibold text-[#86868B] uppercase tracking-wider">
+            Academic Dean's Office • Institutional Command Center
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-[#1D1D1F] tracking-tight">
             Capstone Institutional Administration
@@ -126,13 +125,6 @@ export const AdminConsole: React.FC = () => {
             Monitor institutional thesis progress, manage academic roles, balance faculty mentorship workloads, and verify system audit compliance.
           </p>
         </div>
-
-        <div className="flex items-center space-x-3 self-start md:self-auto">
-          <span className="px-3 py-1.5 rounded-full text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-200/50 flex items-center space-x-1.5">
-            <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse" />
-            <span>Dean Clearance Granted</span>
-          </span>
-        </div>
       </div>
 
       {/* KPI Tiles */}
@@ -140,7 +132,7 @@ export const AdminConsole: React.FC = () => {
         <div className="apple-card p-5 space-y-2">
           <div className="flex items-center justify-between text-[#86868B]">
             <span className="text-xs font-medium">Scholars & Faculty</span>
-            <Users className="w-4 h-4 text-[#AF52DE]" />
+            <Users className="w-4 h-4 text-[#86868B]" />
           </div>
           <div className="text-3xl font-bold text-[#1D1D1F] tracking-tight">
             {totalUsers}
@@ -153,12 +145,12 @@ export const AdminConsole: React.FC = () => {
         <div className="apple-card p-5 space-y-2">
           <div className="flex items-center justify-between text-[#86868B]">
             <span className="text-xs font-medium">Active Capstones</span>
-            <Layers className="w-4 h-4 text-[#0071E3]" />
+            <FileText className="w-4 h-4 text-[#86868B]" />
           </div>
           <div className="text-3xl font-bold text-[#1D1D1F] tracking-tight">
             {totalProjects}
           </div>
-          <div className="text-[11px] text-[#0071E3] font-medium">
+          <div className="text-[11px] text-[#86868B]">
             Formulation to Defense
           </div>
         </div>
@@ -166,12 +158,12 @@ export const AdminConsole: React.FC = () => {
         <div className="apple-card p-5 space-y-2">
           <div className="flex items-center justify-between text-[#86868B]">
             <span className="text-xs font-medium">Milestones Logged</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <CheckCircle2 className="w-4 h-4 text-[#86868B]" />
           </div>
           <div className="text-3xl font-bold text-[#1D1D1F] tracking-tight">
             {totalTasks}
           </div>
-          <div className="text-[11px] text-emerald-600 font-medium">
+          <div className="text-[11px] text-[#86868B]">
             Sprint deliverables
           </div>
         </div>
@@ -179,7 +171,7 @@ export const AdminConsole: React.FC = () => {
         <div className="apple-card p-5 space-y-2">
           <div className="flex items-center justify-between text-[#86868B]">
             <span className="text-xs font-medium">Immutable Audits</span>
-            <Activity className="w-4 h-4 text-amber-500" />
+            <Activity className="w-4 h-4 text-[#86868B]" />
           </div>
           <div className="text-3xl font-bold text-[#1D1D1F] tracking-tight">
             {totalAuditEvents}
@@ -295,38 +287,29 @@ export const AdminConsole: React.FC = () => {
               </div>
             </div>
 
-            {/* Infrastructure Health */}
+            {/* Academic Summary */}
             <div className="apple-card p-6 space-y-4">
-              <h2 className="font-bold text-sm text-[#1D1D1F]">Institutional Stack Health</h2>
+              <h2 className="font-bold text-sm text-[#1D1D1F]">Academic Cohort Summary</h2>
               
               <div className="space-y-3 text-xs">
                 <div className="flex items-center justify-between p-3 rounded-xl bg-[#F5F5F7]">
-                  <span className="text-[#86868B]">Edge Compute</span>
-                  <span className="font-semibold text-emerald-700 flex items-center space-x-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                    <span>Workers Edge (Global)</span>
-                  </span>
+                  <span className="text-[#86868B]">Academic Term</span>
+                  <span className="font-semibold text-[#1D1D1F]">2026–2027</span>
                 </div>
 
                 <div className="flex items-center justify-between p-3 rounded-xl bg-[#F5F5F7]">
-                  <span className="text-[#86868B]">Database</span>
-                  <span className="font-semibold text-emerald-700 flex items-center space-x-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                    <span>Cloudflare D1 (SQLite)</span>
-                  </span>
+                  <span className="text-[#86868B]">Enrolled Students</span>
+                  <span className="font-semibold text-[#1D1D1F]">{studentCount}</span>
                 </div>
 
                 <div className="flex items-center justify-between p-3 rounded-xl bg-[#F5F5F7]">
-                  <span className="text-[#86868B]">AI Copilot Engine</span>
-                  <span className="font-semibold text-purple-700 flex items-center space-x-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-purple-500" />
-                    <span>Llama 3.1 8B Instruct</span>
-                  </span>
+                  <span className="text-[#86868B]">Assigned Advisors</span>
+                  <span className="font-semibold text-[#1D1D1F]">{mentorCount}</span>
                 </div>
 
                 <div className="flex items-center justify-between p-3 rounded-xl bg-[#F5F5F7]">
-                  <span className="text-[#86868B]">Academic Standard</span>
-                  <span className="font-semibold text-[#1D1D1F]">ABET / IEEE Compliant</span>
+                  <span className="text-[#86868B]">Evaluation Standard</span>
+                  <span className="font-semibold text-[#1D1D1F]">ABET / IEEE</span>
                 </div>
               </div>
             </div>
@@ -349,7 +332,6 @@ export const AdminConsole: React.FC = () => {
                 type="text"
                 value={userSearch}
                 onChange={(e) => setUserSearch(e.target.value)}
-                placeholder="Search by name, email, department..."
                 className="w-full pl-9 pr-3 py-1.5 text-xs border border-[#D1D1D6] rounded-xl focus:border-[#0071E3] focus:ring-1 focus:ring-[#0071E3]"
               />
             </div>
@@ -374,21 +356,13 @@ export const AdminConsole: React.FC = () => {
             {filteredUsers.map(u => (
               <div key={u.id} className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#FAFAFC] transition-colors">
                 <div className="flex items-center space-x-3.5">
-                  <div className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs ${
-                    u.role === 'admin' ? 'bg-purple-100 text-purple-700' :
-                    u.role === 'mentor' ? 'bg-emerald-100 text-emerald-700' :
-                    'bg-blue-100 text-[#0071E3]'
-                  }`}>
+                  <div className="w-9 h-9 rounded-full bg-[#F5F5F7] text-[#1D1D1F] border border-black/[0.08] flex items-center justify-center font-bold text-xs">
                     {u.name.charAt(0)}
                   </div>
                   <div>
                     <div className="text-xs font-bold text-[#1D1D1F] flex items-center space-x-2">
                       <span>{u.name}</span>
-                      <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
-                        u.role === 'admin' ? 'bg-purple-50 text-purple-700 border border-purple-200' :
-                        u.role === 'mentor' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' :
-                        'bg-blue-50 text-blue-700 border border-blue-200'
-                      }`}>
+                      <span className="text-[10px] px-2 py-0.5 rounded-md font-medium bg-[#F5F5F7] text-[#1D1D1F] border border-black/[0.08]">
                         {u.role === 'admin' ? 'Academic Dean' : u.role === 'mentor' ? 'Faculty Advisor' : 'Student Author'}
                       </span>
                     </div>

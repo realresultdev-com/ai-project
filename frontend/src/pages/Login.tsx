@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { Layers, Lock, Mail, ArrowRight, User } from 'lucide-react';
+import { Lock, Mail, ArrowRight, User } from 'lucide-react';
 import { api } from '../api/client';
 
 export const Login: React.FC<{ onNavigate: (page: string) => void }> = ({ onNavigate }) => {
@@ -49,8 +49,8 @@ export const Login: React.FC<{ onNavigate: (page: string) => void }> = ({ onNavi
         
         {/* Apple ID Style Header */}
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-[#1D1D1F] text-white flex items-center justify-center mx-auto shadow-apple-card mb-2">
-            <Layers className="w-6 h-6 text-[#0071E3]" />
+          <div className="w-11 h-11 rounded-xl bg-[#1D1D1F] text-white flex items-center justify-center mx-auto font-bold text-xl tracking-tight mb-2">
+            P
           </div>
           <h2 className="text-2xl font-bold text-[#1D1D1F] tracking-tight">
             {isRegister ? 'Create Account' : 'Sign In with Capstone ID'}

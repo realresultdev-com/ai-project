@@ -5,10 +5,8 @@ import {
   ArrowLeft, 
   CheckCircle2, 
   AlertTriangle, 
-  Sparkles,
   ShieldCheck,
-  Cpu,
-  Layers
+  Cpu
 } from 'lucide-react';
 
 interface WizardProps {

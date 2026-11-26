@@ -108,11 +108,10 @@ export const MentorDashboard: React.FC<MentorDashboardProps> = ({ onNavigate }) 
     <div className="p-6 sm:p-8 max-w-7xl mx-auto space-y-6">
       
       {/* Advisor Header Card */}
-      <div className="apple-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5 bg-gradient-to-r from-white via-white to-blue-50/30">
+      <div className="apple-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="space-y-1.5">
-          <div className="flex items-center space-x-2 text-[11px] font-semibold text-[#0071E3] uppercase tracking-wider">
-            <GraduationCap className="w-4 h-4" />
-            <span>Faculty Office • {user?.department || 'Department of Software Systems'}</span>
+          <div className="text-[11px] font-semibold text-[#86868B] uppercase tracking-wider">
+            Faculty Office • {user?.department || 'Department of Software Systems'}
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-[#1D1D1F] tracking-tight">
             Advisor Review Studio
@@ -120,13 +119,6 @@ export const MentorDashboard: React.FC<MentorDashboardProps> = ({ onNavigate }) 
           <p className="text-xs sm:text-sm text-[#86868B] max-w-2xl leading-relaxed">
             Evaluate student milestone deliverables, provide feedback on SRS documents, and certify technical readiness for committee defense.
           </p>
-        </div>
-
-        <div className="flex items-center space-x-3 self-start md:self-auto">
-          <span className="px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/50 flex items-center space-x-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Advisory Mode Active</span>
-          </span>
         </div>
       </div>
 
@@ -136,12 +128,12 @@ export const MentorDashboard: React.FC<MentorDashboardProps> = ({ onNavigate }) 
         <div className="apple-card p-5 space-y-2">
           <div className="flex items-center justify-between text-[#86868B]">
             <span className="text-xs font-medium">Pending Evaluations</span>
-            <Clock className="w-4 h-4 text-amber-500" />
+            <Clock className="w-4 h-4 text-[#86868B]" />
           </div>
           <div className="text-3xl font-bold text-[#1D1D1F] tracking-tight">
             {pendingReviewsCount}
           </div>
-          <div className="text-[11px] text-amber-600 font-medium">
+          <div className="text-[11px] text-[#86868B]">
             Requires advisor sign-off
           </div>
         </div>
@@ -149,7 +141,7 @@ export const MentorDashboard: React.FC<MentorDashboardProps> = ({ onNavigate }) 
         <div className="apple-card p-5 space-y-2">
           <div className="flex items-center justify-between text-[#86868B]">
             <span className="text-xs font-medium">Supervised Advisees</span>
-            <Users className="w-4 h-4 text-[#0071E3]" />
+            <Users className="w-4 h-4 text-[#86868B]" />
           </div>
           <div className="text-3xl font-bold text-[#1D1D1F] tracking-tight">
             {totalSupervised}
@@ -162,12 +154,12 @@ export const MentorDashboard: React.FC<MentorDashboardProps> = ({ onNavigate }) 
         <div className="apple-card p-5 space-y-2">
           <div className="flex items-center justify-between text-[#86868B]">
             <span className="text-xs font-medium">Approved Deliverables</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <CheckCircle2 className="w-4 h-4 text-[#86868B]" />
           </div>
           <div className="text-3xl font-bold text-[#1D1D1F] tracking-tight">
             {approvedCount}
           </div>
-          <div className="text-[11px] text-emerald-600 font-medium">
+          <div className="text-[11px] text-[#86868B]">
             Cleared for next milestone
           </div>
         </div>
@@ -175,7 +167,7 @@ export const MentorDashboard: React.FC<MentorDashboardProps> = ({ onNavigate }) 
         <div className="apple-card p-5 space-y-2">
           <div className="flex items-center justify-between text-[#86868B]">
             <span className="text-xs font-medium">Revisions Advised</span>
-            <AlertCircle className="w-4 h-4 text-rose-500" />
+            <AlertCircle className="w-4 h-4 text-[#86868B]" />
           </div>
           <div className="text-3xl font-bold text-[#1D1D1F] tracking-tight">
             {changesRequestedCount}

@@ -1,10 +1,8 @@
 import React from 'react';
 import { useAuth } from '../context/AuthContext';
 import { 
-  Compass, 
   LogOut, 
-  Bell,
-  Layers
+  Bell
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -34,8 +32,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentPage }) => {
           }}
           className="flex items-center space-x-3 cursor-pointer group"
         >
-          <div className="w-8 h-8 rounded-lg bg-[#1D1D1F] text-white flex items-center justify-center shadow-apple-sm transition-transform group-hover:scale-105">
-            <Layers className="w-4 h-4 text-[#0071E3]" />
+          <div className="w-7 h-7 rounded-md bg-[#1D1D1F] text-white flex items-center justify-center font-bold text-sm tracking-tight">
+            P
           </div>
           <div className="flex items-center space-x-2">
             <span className="font-semibold text-base text-[#1D1D1F] tracking-tight">

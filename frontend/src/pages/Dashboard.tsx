@@ -5,7 +5,7 @@ import { Project, ProjectStats } from '../types';
 import { StatusBadge } from '../components/StatusBadge';
 import { 
   FolderPlus, 
-  Layers, 
+  FolderKanban, 
   Calendar, 
   CheckCircle2, 
   Clock, 
@@ -114,7 +114,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
         <div className="apple-card p-5 space-y-2">
           <div className="flex items-center justify-between text-[#86868B]">
             <span className="text-xs font-medium">Active Projects</span>
-            <Layers className="w-4 h-4 text-[#0071E3]" />
+            <FolderKanban className="w-4 h-4 text-[#86868B]" />
           </div>
           <div className="text-3xl font-bold text-[#1D1D1F] tracking-tight">
             {projects.length}
@@ -127,12 +127,12 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
         <div className="apple-card p-5 space-y-2">
           <div className="flex items-center justify-between text-[#86868B]">
             <span className="text-xs font-medium">Sprint Tasks</span>
-            <Calendar className="w-4 h-4 text-[#5856D6]" />
+            <Calendar className="w-4 h-4 text-[#86868B]" />
           </div>
           <div className="text-3xl font-bold text-[#1D1D1F] tracking-tight">
             {overallStats.total_tasks}
           </div>
-          <div className="text-[11px] text-emerald-600 font-medium">
+          <div className="text-[11px] text-[#86868B]">
             {overallStats.done_tasks} completed
           </div>
         </div>
@@ -140,7 +140,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
         <div className="apple-card p-5 space-y-2">
           <div className="flex items-center justify-between text-[#86868B]">
             <span className="text-xs font-medium">Milestones</span>
-            <CheckCircle2 className="w-4 h-4 text-[#34C759]" />
+            <CheckCircle2 className="w-4 h-4 text-[#86868B]" />
           </div>
           <div className="text-3xl font-bold text-[#1D1D1F] tracking-tight">
             {overallStats.total_milestones || 4}
@@ -153,7 +153,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
         <div className="apple-card p-5 space-y-2">
           <div className="flex items-center justify-between text-[#86868B]">
             <span className="text-xs font-medium">Overall Progress</span>
-            <Clock className="w-4 h-4 text-[#FF9500]" />
+            <Clock className="w-4 h-4 text-[#86868B]" />
           </div>
           <div className="text-3xl font-bold text-[#1D1D1F] tracking-tight">
             {overallStats.progress_percent}%

@@ -7,9 +7,8 @@ import {
   Shield, 
   CheckCircle2,
   Users,
-  BookOpen,
   Activity,
-  Layers,
+  FileText,
   FileCheck
 } from 'lucide-react';
 
@@ -28,20 +27,18 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentPage, onNavigate }) => 
       <div className="space-y-6">
         
         {/* Role Identity Tag */}
-        <div className="px-3 py-2.5 rounded-xl bg-black/[0.03] border border-black/[0.04]">
+        <div className="px-3 py-2.5 rounded-xl bg-[#F5F5F7] border border-black/[0.06]">
           <div className="text-[10px] uppercase font-semibold text-[#86868B] tracking-wider">
-            Active Workspace
+            Role
           </div>
-          <div className="text-xs font-bold text-[#1D1D1F] flex items-center space-x-1.5 mt-0.5">
-            {user.role === 'student' && <span className="text-[#0071E3]">● Student Author</span>}
-            {user.role === 'mentor' && <span className="text-[#34C759]">● Faculty Advisor</span>}
-            {user.role === 'admin' && <span className="text-[#AF52DE]">● Academic Dean / Admin</span>}
+          <div className="text-xs font-semibold text-[#1D1D1F] mt-0.5">
+            {user.role === 'student' && 'Student Author'}
+            {user.role === 'mentor' && 'Faculty Advisor'}
+            {user.role === 'admin' && 'Academic Dean / Admin'}
           </div>
         </div>
 
-        {/* ========================================================
-            STUDENT NAVIGATION
-           ======================================================== */}
+        {/* STUDENT NAVIGATION */}
         {user.role === 'student' && (
           <div>
             <div className="text-[11px] font-semibold text-[#86868B] uppercase tracking-wider px-3 mb-2">
@@ -52,11 +49,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentPage, onNavigate }) => 
                 onClick={() => onNavigate('dashboard')}
                 className={`w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all ${
                   currentPage === 'dashboard'
-                    ? 'bg-[#0071E3] text-white shadow-sm font-semibold'
+                    ? 'bg-[#1D1D1F] text-white font-semibold'
                     : 'text-[#1D1D1F] hover:bg-black/[0.04]'
                 }`}
               >
-                <FolderKanban className={`w-4 h-4 ${currentPage === 'dashboard' ? 'text-white' : 'text-[#0071E3]'}`} />
+                <FolderKanban className={`w-4 h-4 ${currentPage === 'dashboard' ? 'text-white' : 'text-[#6E6E73]'}`} />
                 <span>My Projects</span>
               </button>
 
@@ -64,11 +61,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentPage, onNavigate }) => 
                 onClick={() => onNavigate('wizard')}
                 className={`w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all ${
                   currentPage === 'wizard'
-                    ? 'bg-[#0071E3] text-white shadow-sm font-semibold'
+                    ? 'bg-[#1D1D1F] text-white font-semibold'
                     : 'text-[#1D1D1F] hover:bg-black/[0.04]'
                 }`}
               >
-                <FolderPlus className={`w-4 h-4 ${currentPage === 'wizard' ? 'text-white' : 'text-[#34C759]'}`} />
+                <FolderPlus className={`w-4 h-4 ${currentPage === 'wizard' ? 'text-white' : 'text-[#6E6E73]'}`} />
                 <span>New Project Proposal</span>
               </button>
 
@@ -76,20 +73,18 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentPage, onNavigate }) => 
                 onClick={() => onNavigate('project')}
                 className={`w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all ${
                   currentPage === 'project'
-                    ? 'bg-[#0071E3] text-white shadow-sm font-semibold'
+                    ? 'bg-[#1D1D1F] text-white font-semibold'
                     : 'text-[#1D1D1F] hover:bg-black/[0.04]'
                 }`}
               >
-                <Layers className={`w-4 h-4 ${currentPage === 'project' ? 'text-white' : 'text-[#5856D6]'}`} />
+                <FileText className={`w-4 h-4 ${currentPage === 'project' ? 'text-white' : 'text-[#6E6E73]'}`} />
                 <span>Thesis Workspace</span>
               </button>
             </nav>
           </div>
         )}
 
-        {/* ========================================================
-            FACULTY ADVISOR NAVIGATION
-           ======================================================== */}
+        {/* FACULTY ADVISOR NAVIGATION */}
         {user.role === 'mentor' && (
           <div>
             <div className="text-[11px] font-semibold text-[#86868B] uppercase tracking-wider px-3 mb-2">
@@ -100,11 +95,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentPage, onNavigate }) => 
                 onClick={() => onNavigate('mentor-reviews')}
                 className={`w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all ${
                   currentPage === 'mentor-reviews'
-                    ? 'bg-[#0071E3] text-white shadow-sm font-semibold'
+                    ? 'bg-[#1D1D1F] text-white font-semibold'
                     : 'text-[#1D1D1F] hover:bg-black/[0.04]'
                 }`}
               >
-                <CheckCircle2 className={`w-4 h-4 ${currentPage === 'mentor-reviews' ? 'text-white' : 'text-[#34C759]'}`} />
+                <CheckCircle2 className={`w-4 h-4 ${currentPage === 'mentor-reviews' ? 'text-white' : 'text-[#6E6E73]'}`} />
                 <span>Review Studio</span>
               </button>
 
@@ -112,7 +107,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentPage, onNavigate }) => 
                 onClick={() => onNavigate('mentor-reviews')}
                 className="w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#1D1D1F] hover:bg-black/[0.04] transition-all"
               >
-                <Users className="w-4 h-4 text-[#0071E3]" />
+                <Users className="w-4 h-4 text-[#6E6E73]" />
                 <span>Supervised Cohort</span>
               </button>
 
@@ -120,35 +115,33 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentPage, onNavigate }) => 
                 onClick={() => onNavigate('project')}
                 className={`w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all ${
                   currentPage === 'project'
-                    ? 'bg-[#0071E3] text-white shadow-sm font-semibold'
+                    ? 'bg-[#1D1D1F] text-white font-semibold'
                     : 'text-[#1D1D1F] hover:bg-black/[0.04]'
                 }`}
               >
-                <FileCheck className={`w-4 h-4 ${currentPage === 'project' ? 'text-white' : 'text-[#5856D6]'}`} />
+                <FileCheck className={`w-4 h-4 ${currentPage === 'project' ? 'text-white' : 'text-[#6E6E73]'}`} />
                 <span>Student Submissions</span>
               </button>
             </nav>
           </div>
         )}
 
-        {/* ========================================================
-            ADMINISTRATOR NAVIGATION
-           ======================================================== */}
+        {/* ADMINISTRATOR NAVIGATION */}
         {user.role === 'admin' && (
           <div>
             <div className="text-[11px] font-semibold text-[#86868B] uppercase tracking-wider px-3 mb-2">
-              Institutional Admin
+              Administration
             </div>
             <nav className="space-y-1">
               <button
                 onClick={() => onNavigate('admin')}
                 className={`w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all ${
                   currentPage === 'admin'
-                    ? 'bg-[#0071E3] text-white shadow-sm font-semibold'
+                    ? 'bg-[#1D1D1F] text-white font-semibold'
                     : 'text-[#1D1D1F] hover:bg-black/[0.04]'
                 }`}
               >
-                <Shield className={`w-4 h-4 ${currentPage === 'admin' ? 'text-white' : 'text-[#AF52DE]'}`} />
+                <Shield className={`w-4 h-4 ${currentPage === 'admin' ? 'text-white' : 'text-[#6E6E73]'}`} />
                 <span>Command Center</span>
               </button>
 
@@ -156,7 +149,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentPage, onNavigate }) => 
                 onClick={() => onNavigate('admin')}
                 className="w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#1D1D1F] hover:bg-black/[0.04] transition-all"
               >
-                <Users className="w-4 h-4 text-[#0071E3]" />
+                <Users className="w-4 h-4 text-[#6E6E73]" />
                 <span>User Directory</span>
               </button>
 
@@ -164,7 +157,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentPage, onNavigate }) => 
                 onClick={() => onNavigate('admin')}
                 className="w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#1D1D1F] hover:bg-black/[0.04] transition-all"
               >
-                <GraduationCap className="w-4 h-4 text-[#34C759]" />
+                <GraduationCap className="w-4 h-4 text-[#6E6E73]" />
                 <span>Advisor Allocations</span>
               </button>
 
@@ -172,7 +165,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentPage, onNavigate }) => 
                 onClick={() => onNavigate('admin')}
                 className="w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#1D1D1F] hover:bg-black/[0.04] transition-all"
               >
-                <Activity className="w-4 h-4 text-[#FF9500]" />
+                <Activity className="w-4 h-4 text-[#6E6E73]" />
                 <span>Audit Logs</span>
               </button>
             </nav>
