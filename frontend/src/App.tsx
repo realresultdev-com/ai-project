@@ -23,6 +23,8 @@ export const App: React.FC = () => {
 
   const [currentPage, setCurrentPage] = useState<string>(getInitialPage);
   const [activeProjectId, setActiveProjectId] = useState<string>('proj_demo_01');
+  const [adminTab, setAdminTab] = useState<'analytics' | 'users' | 'allocations' | 'audit'>('analytics');
+  const [mentorTab, setMentorTab] = useState<'submissions' | 'cohort' | 'rubrics'>('submissions');
 
   // React to user auth state change
   React.useEffect(() => {
@@ -41,9 +43,28 @@ export const App: React.FC = () => {
 
   const handleNavigate = (page: string, projectId?: string) => {
     if (projectId) setActiveProjectId(projectId);
-    setCurrentPage(page);
+    if (page.startsWith('admin:')) {
+      const tab = page.split(':')[1] as 'analytics' | 'users' | 'allocations' | 'audit';
+      setAdminTab(tab);
+      setCurrentPage('admin');
+    } else if (page.startsWith('mentor-reviews:')) {
+      const tab = page.split(':')[1] as 'submissions' | 'cohort' | 'rubrics';
+      setMentorTab(tab);
+      setCurrentPage('mentor-reviews');
+    } else {
+      if (page === 'admin') setAdminTab('analytics');
+      if (page === 'mentor-reviews') setMentorTab('submissions');
+      setCurrentPage(page);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const activeSubTab =
+    currentPage === 'admin'
+      ? adminTab
+      : currentPage === 'mentor-reviews'
+        ? mentorTab
+        : undefined;
 
   return (
     <div className="min-h-screen bg-[#F5F5F7] flex flex-col font-sans selection:bg-[#0071E3]/20 selection:text-[#0071E3]">
@@ -52,7 +73,7 @@ export const App: React.FC = () => {
       <div className="flex-1 flex">
         {/* Only show sidebar if authenticated and not on landing / login */}
         {user && currentPage !== 'landing' && currentPage !== 'login' && (
-          <Sidebar currentPage={currentPage} onNavigate={handleNavigate} />
+          <Sidebar currentPage={currentPage} activeSubTab={activeSubTab} onNavigate={handleNavigate} />
         )}
 
         <main className="flex-1 min-w-0">
@@ -61,8 +82,12 @@ export const App: React.FC = () => {
           {currentPage === 'dashboard' && <Dashboard onNavigate={handleNavigate} />}
           {currentPage === 'wizard' && <ProjectWizard onNavigate={handleNavigate} />}
           {currentPage === 'project' && <ProjectWorkspace projectId={activeProjectId} onNavigate={handleNavigate} />}
-          {currentPage === 'mentor-reviews' && <MentorDashboard onNavigate={handleNavigate} />}
-          {currentPage === 'admin' && <AdminConsole />}
+          {currentPage === 'mentor-reviews' && (
+            <MentorDashboard onNavigate={handleNavigate} activeTab={mentorTab} onTabChange={setMentorTab} />
+          )}
+          {currentPage === 'admin' && (
+            <AdminConsole activeTab={adminTab} onTabChange={setAdminTab} />
+          )}
         </main>
       </div>
     </div>

@@ -20,14 +20,21 @@ import {
 
 interface MentorDashboardProps {
   onNavigate: (page: string, projectId?: string) => void;
+  activeTab?: 'submissions' | 'cohort' | 'rubrics';
+  onTabChange?: (tab: 'submissions' | 'cohort' | 'rubrics') => void;
 }
 
-export const MentorDashboard: React.FC<MentorDashboardProps> = ({ onNavigate }) => {
+export const MentorDashboard: React.FC<MentorDashboardProps> = ({ onNavigate, activeTab: controlledTab, onTabChange }) => {
   const { user } = useAuth();
   const [projects, setProjects] = useState<Project[]>([]);
   const [artefactsByProject, setArtefactsByProject] = useState<Record<string, Artefact[]>>({});
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<'submissions' | 'cohort' | 'rubrics'>('submissions');
+  const [internalTab, setInternalTab] = useState<'submissions' | 'cohort' | 'rubrics'>('submissions');
+  const activeTab = controlledTab ?? internalTab;
+  const setActiveTab = (tab: 'submissions' | 'cohort' | 'rubrics') => {
+    setInternalTab(tab);
+    onTabChange?.(tab);
+  };
 
   // Fast Grading Modal State
   const [selectedArtefact, setSelectedArtefact] = useState<Artefact | null>(null);

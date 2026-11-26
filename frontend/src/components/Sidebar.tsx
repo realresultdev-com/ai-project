@@ -14,10 +14,11 @@ import {
 
 interface SidebarProps {
   currentPage: string;
+  activeSubTab?: string;
   onNavigate: (page: string) => void;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ currentPage, onNavigate }) => {
+export const Sidebar: React.FC<SidebarProps> = ({ currentPage, activeSubTab, onNavigate }) => {
   const { user } = useAuth();
 
   if (!user) return null;
@@ -92,22 +93,26 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentPage, onNavigate }) => 
             </div>
             <nav className="space-y-1">
               <button
-                onClick={() => onNavigate('mentor-reviews')}
+                onClick={() => onNavigate('mentor-reviews:submissions')}
                 className={`w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all ${
-                  currentPage === 'mentor-reviews'
+                  currentPage === 'mentor-reviews' && (!activeSubTab || activeSubTab === 'submissions')
                     ? 'bg-[#1D1D1F] text-white font-semibold'
                     : 'text-[#1D1D1F] hover:bg-black/[0.04]'
                 }`}
               >
-                <CheckCircle2 className={`w-4 h-4 ${currentPage === 'mentor-reviews' ? 'text-white' : 'text-[#6E6E73]'}`} />
+                <CheckCircle2 className={`w-4 h-4 ${currentPage === 'mentor-reviews' && (!activeSubTab || activeSubTab === 'submissions') ? 'text-white' : 'text-[#6E6E73]'}`} />
                 <span>Review Studio</span>
               </button>
 
               <button
-                onClick={() => onNavigate('mentor-reviews')}
-                className="w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#1D1D1F] hover:bg-black/[0.04] transition-all"
+                onClick={() => onNavigate('mentor-reviews:cohort')}
+                className={`w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all ${
+                  currentPage === 'mentor-reviews' && activeSubTab === 'cohort'
+                    ? 'bg-[#1D1D1F] text-white font-semibold'
+                    : 'text-[#1D1D1F] hover:bg-black/[0.04]'
+                }`}
               >
-                <Users className="w-4 h-4 text-[#6E6E73]" />
+                <Users className={`w-4 h-4 ${currentPage === 'mentor-reviews' && activeSubTab === 'cohort' ? 'text-white' : 'text-[#6E6E73]'}`} />
                 <span>Supervised Cohort</span>
               </button>
 
@@ -134,38 +139,50 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentPage, onNavigate }) => 
             </div>
             <nav className="space-y-1">
               <button
-                onClick={() => onNavigate('admin')}
+                onClick={() => onNavigate('admin:analytics')}
                 className={`w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all ${
-                  currentPage === 'admin'
+                  currentPage === 'admin' && (!activeSubTab || activeSubTab === 'analytics')
                     ? 'bg-[#1D1D1F] text-white font-semibold'
                     : 'text-[#1D1D1F] hover:bg-black/[0.04]'
                 }`}
               >
-                <Shield className={`w-4 h-4 ${currentPage === 'admin' ? 'text-white' : 'text-[#6E6E73]'}`} />
+                <Shield className={`w-4 h-4 ${currentPage === 'admin' && (!activeSubTab || activeSubTab === 'analytics') ? 'text-white' : 'text-[#6E6E73]'}`} />
                 <span>Command Center</span>
               </button>
 
               <button
-                onClick={() => onNavigate('admin')}
-                className="w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#1D1D1F] hover:bg-black/[0.04] transition-all"
+                onClick={() => onNavigate('admin:users')}
+                className={`w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all ${
+                  currentPage === 'admin' && activeSubTab === 'users'
+                    ? 'bg-[#1D1D1F] text-white font-semibold'
+                    : 'text-[#1D1D1F] hover:bg-black/[0.04]'
+                }`}
               >
-                <Users className="w-4 h-4 text-[#6E6E73]" />
+                <Users className={`w-4 h-4 ${currentPage === 'admin' && activeSubTab === 'users' ? 'text-white' : 'text-[#6E6E73]'}`} />
                 <span>User Directory</span>
               </button>
 
               <button
-                onClick={() => onNavigate('admin')}
-                className="w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#1D1D1F] hover:bg-black/[0.04] transition-all"
+                onClick={() => onNavigate('admin:allocations')}
+                className={`w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all ${
+                  currentPage === 'admin' && activeSubTab === 'allocations'
+                    ? 'bg-[#1D1D1F] text-white font-semibold'
+                    : 'text-[#1D1D1F] hover:bg-black/[0.04]'
+                }`}
               >
-                <GraduationCap className="w-4 h-4 text-[#6E6E73]" />
+                <GraduationCap className={`w-4 h-4 ${currentPage === 'admin' && activeSubTab === 'allocations' ? 'text-white' : 'text-[#6E6E73]'}`} />
                 <span>Advisor Allocations</span>
               </button>
 
               <button
-                onClick={() => onNavigate('admin')}
-                className="w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#1D1D1F] hover:bg-black/[0.04] transition-all"
+                onClick={() => onNavigate('admin:audit')}
+                className={`w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all ${
+                  currentPage === 'admin' && activeSubTab === 'audit'
+                    ? 'bg-[#1D1D1F] text-white font-semibold'
+                    : 'text-[#1D1D1F] hover:bg-black/[0.04]'
+                }`}
               >
-                <Activity className="w-4 h-4 text-[#6E6E73]" />
+                <Activity className={`w-4 h-4 ${currentPage === 'admin' && activeSubTab === 'audit' ? 'text-white' : 'text-[#6E6E73]'}`} />
                 <span>Audit Logs</span>
               </button>
             </nav>

@@ -17,7 +17,12 @@ import {
   ArrowRight
 } from 'lucide-react';
 
-export const AdminConsole: React.FC = () => {
+interface AdminConsoleProps {
+  activeTab?: 'analytics' | 'users' | 'allocations' | 'audit';
+  onTabChange?: (tab: 'analytics' | 'users' | 'allocations' | 'audit') => void;
+}
+
+export const AdminConsole: React.FC<AdminConsoleProps> = ({ activeTab: controlledTab, onTabChange }) => {
   const [users, setUsers] = useState<any[]>([]);
   const [auditLogs, setAuditLogs] = useState<any[]>([]);
   const [metrics, setMetrics] = useState<any>(null);
@@ -26,7 +31,12 @@ export const AdminConsole: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   // Active Admin Tab
-  const [activeTab, setActiveTab] = useState<'analytics' | 'users' | 'allocations' | 'audit'>('analytics');
+  const [internalTab, setInternalTab] = useState<'analytics' | 'users' | 'allocations' | 'audit'>('analytics');
+  const activeTab = controlledTab ?? internalTab;
+  const setActiveTab = (tab: 'analytics' | 'users' | 'allocations' | 'audit') => {
+    setInternalTab(tab);
+    onTabChange?.(tab);
+  };
 
   // Search & Filters
   const [userSearch, setUserSearch] = useState('');
