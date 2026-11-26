@@ -21,7 +21,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentPage }) => {
         
         {/* Brand / Logo */}
         <div 
-          onClick={() => onNavigate(user ? 'dashboard' : 'landing')}
+          onClick={() => {
+            if (!user) {
+              onNavigate('landing');
+            } else if (user.role === 'mentor') {
+              onNavigate('mentor-reviews');
+            } else if (user.role === 'admin') {
+              onNavigate('admin');
+            } else {
+              onNavigate('dashboard');
+            }
+          }}
           className="flex items-center space-x-3 cursor-pointer group"
         >
           <div className="w-8 h-8 rounded-lg bg-[#1D1D1F] text-white flex items-center justify-center shadow-apple-sm transition-transform group-hover:scale-105">

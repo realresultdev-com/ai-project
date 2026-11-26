@@ -1,6 +1,5 @@
 name = "project"
 compatibility_date = "2024-11-01"
-account_id = "a614d103e9114f8883a5322cfd98d455"
 
 [assets]
 directory = "./dist"

@@ -19,7 +19,8 @@ import {
   Cpu, 
   UserCheck,
   ChevronRight,
-  BookOpen
+  BookOpen,
+  GraduationCap
 } from 'lucide-react';
 
 interface ProjectWorkspaceProps {
@@ -264,6 +265,36 @@ export const ProjectWorkspace: React.FC<ProjectWorkspaceProps> = ({ projectId, o
   return (
     <div className="p-6 sm:p-8 max-w-7xl mx-auto space-y-6">
       
+      {/* Faculty Advisor Evaluation Mode Banner */}
+      {(user?.role === 'mentor' || user?.role === 'admin') && (
+        <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-[#0071E3]/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex items-center space-x-3">
+            <div className="w-10 h-10 rounded-xl bg-[#0071E3] text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">
+              <GraduationCap className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="text-xs font-bold text-[#1D1D1F] flex items-center space-x-2">
+                <span>Faculty Evaluation Mode</span>
+                <span className="text-[10px] bg-[#0071E3] text-white px-2 py-0.5 rounded-full font-semibold">Supervising Guide</span>
+              </div>
+              <p className="text-[11px] text-[#86868B] mt-0.5">
+                Evaluating candidate deliverable submitted by <strong className="text-[#1D1D1F] font-semibold">{project.owner_name}</strong>. Inspect SRS drafts and record formal milestone decisions.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center space-x-2 self-start md:self-auto">
+            <button
+              onClick={() => setActiveTab('reviews')}
+              className="px-4 py-2 bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-semibold rounded-xl shadow-sm transition-all flex items-center space-x-1.5"
+            >
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              <span>Record Decision</span>
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Apple Studio Header Card */}
       <div className="apple-card p-6 sm:p-8 space-y-6">
         
@@ -271,9 +302,13 @@ export const ProjectWorkspace: React.FC<ProjectWorkspaceProps> = ({ projectId, o
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-3">
               <button 
-                onClick={() => onNavigate('dashboard')}
+                onClick={() => {
+                  if (user?.role === 'mentor') onNavigate('mentor-reviews');
+                  else if (user?.role === 'admin') onNavigate('admin');
+                  else onNavigate('dashboard');
+                }}
                 className="p-1.5 rounded-lg hover:bg-black/[0.04] text-[#86868B] hover:text-[#1D1D1F] transition-colors"
-                title="Return to Dashboard"
+                title="Return"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>

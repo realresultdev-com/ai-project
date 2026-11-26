@@ -12,8 +12,32 @@ import { AdminConsole } from './pages/AdminConsole';
 
 export const App: React.FC = () => {
   const { user } = useAuth();
-  const [currentPage, setCurrentPage] = useState<string>(() => user ? 'dashboard' : 'landing');
+  
+  // Set role-appropriate initial page
+  const getInitialPage = () => {
+    if (!user) return 'landing';
+    if (user.role === 'mentor') return 'mentor-reviews';
+    if (user.role === 'admin') return 'admin';
+    return 'dashboard';
+  };
+
+  const [currentPage, setCurrentPage] = useState<string>(getInitialPage);
   const [activeProjectId, setActiveProjectId] = useState<string>('proj_demo_01');
+
+  // React to user auth state change
+  React.useEffect(() => {
+    if (user) {
+      if (currentPage === 'landing' || currentPage === 'login') {
+        if (user.role === 'mentor') setCurrentPage('mentor-reviews');
+        else if (user.role === 'admin') setCurrentPage('admin');
+        else setCurrentPage('dashboard');
+      }
+    } else {
+      if (currentPage !== 'landing' && currentPage !== 'login') {
+        setCurrentPage('landing');
+      }
+    }
+  }, [user]);
 
   const handleNavigate = (page: string, projectId?: string) => {
     if (projectId) setActiveProjectId(projectId);

@@ -76,13 +76,35 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
         </div>
 
         <div className="flex items-center space-x-3 self-start md:self-auto">
-          <button
-            onClick={() => onNavigate('wizard')}
-            className="inline-flex items-center space-x-2 px-4 py-2.5 bg-[#0071E3] hover:bg-[#0077ED] text-white font-semibold text-xs rounded-xl shadow-sm transition-all active:scale-[0.98]"
-          >
-            <FolderPlus className="w-4 h-4" />
-            <span>New Project</span>
-          </button>
+          {user?.role === 'student' && (
+            <button
+              onClick={() => onNavigate('wizard')}
+              className="inline-flex items-center space-x-2 px-4 py-2.5 bg-[#0071E3] hover:bg-[#0077ED] text-white font-semibold text-xs rounded-xl shadow-sm transition-all active:scale-[0.98]"
+            >
+              <FolderPlus className="w-4 h-4" />
+              <span>New Project</span>
+            </button>
+          )}
+
+          {user?.role === 'mentor' && (
+            <button
+              onClick={() => onNavigate('mentor-reviews')}
+              className="inline-flex items-center space-x-2 px-4 py-2.5 bg-[#0071E3] hover:bg-[#0077ED] text-white font-semibold text-xs rounded-xl shadow-sm transition-all active:scale-[0.98]"
+            >
+              <CheckCircle2 className="w-4 h-4" />
+              <span>Advisor Review Studio</span>
+            </button>
+          )}
+
+          {user?.role === 'admin' && (
+            <button
+              onClick={() => onNavigate('admin')}
+              className="inline-flex items-center space-x-2 px-4 py-2.5 bg-[#AF52DE] hover:bg-[#9E3ED1] text-white font-semibold text-xs rounded-xl shadow-sm transition-all active:scale-[0.98]"
+            >
+              <ShieldCheck className="w-4 h-4" />
+              <span>Institutional Console</span>
+            </button>
+          )}
         </div>
       </div>
 

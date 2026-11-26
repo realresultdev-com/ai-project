@@ -26,7 +26,16 @@ export const Login: React.FC<{ onNavigate: (page: string) => void }> = ({ onNavi
       } else {
         await login(email, password);
       }
-      onNavigate('dashboard');
+      
+      const saved = localStorage.getItem('project_mentor_user');
+      const u = saved ? JSON.parse(saved) : null;
+      if (u?.role === 'mentor') {
+        onNavigate('mentor-reviews');
+      } else if (u?.role === 'admin') {
+        onNavigate('admin');
+      } else {
+        onNavigate('dashboard');
+      }
     } catch (err: any) {
       setError(err.message || 'Authentication failed');
     } finally {
